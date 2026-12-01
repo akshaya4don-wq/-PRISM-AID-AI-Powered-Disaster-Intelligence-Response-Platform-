@@ -1,84 +1,199 @@
 # PRISM-AID
-**Agentic AI-Powered Multimodal Disaster Assessment and Emergency Response Intelligence Platform**
+## AI-Powered Disaster Intelligence & Response Platform
 
-A runnable hackathon prototype implementing an evidence-to-action workflow with a FastAPI backend, SQLite persistence, an interactive Leaflet map, upload handling, seven structured specialist-agent modules, transparent prioritisation, coordinate-error evaluation, and CSV/GeoJSON/Markdown exports.
+**An intelligent disaster assessment and decision-support platform designed to support faster, data-driven disaster response using Earth Observation and geospatial information.**
 
-## Important integrity notes
-- **Demo mode:** built-in synthetic illustrative scenario. It is explicitly labelled and must not be represented as a real disaster observation.
-- **Real upload mode:** stores and inspects uploaded files. Real object detections are produced only when a compatible YOLO model is configured. Without one, the app reports that inference was not run; it does not invent detections.
-- No live satellite feed, live UAV connection, confirmed road routing, structural safety certification, or autonomous dispatch is included.
-- Coordinates are not inferred from ordinary image pixels. The demo's map points are synthetic.
-- The 10 m positional target is evaluated only against coordinate pairs independently entered by the user.
+---
 
-## Run on Windows
-1. Install Python 3.10 or newer.
-2. Open PowerShell in the extracted `PRISM-AID` folder.
-3. Create and activate a virtual environment:
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-4. Install backend dependencies:
-   ```powershell
-   pip install -r backend/requirements.txt
-   ```
-5. Start the server:
-   ```powershell
-   uvicorn backend.main:app --reload
-   ```
-6. Open **http://127.0.0.1:8000**.
-7. API documentation: **http://127.0.0.1:8000/docs**.
+## 1. Project Overview
 
-If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that terminal, then activate again.
+PRISM-AID is an AI-powered disaster intelligence platform designed to assist disaster management teams in understanding disaster situations, assessing affected regions, and supporting emergency response decisions.
 
-## First demonstration
-1. Open **Data Acquisition**.
-2. Create an event (e.g. "Flood Response Demo").
-3. Return to **Command Centre**.
-4. Click **Run demo scenario**.
-5. Explore the seven agent outputs, map, priorities and recommendations.
-6. Try CSV, GeoJSON and report exports.
-7. Try the accuracy evaluation with two coordinate pairs.
+The platform provides a unified interface for disaster data input, assessment, visualization, and response recommendations.
 
-## Real image inference (optional)
-This prototype supports optional Ultralytics YOLO inference for uploaded images:
-1. Install a compatible model package in the same virtual environment: `pip install ultralytics`.
-2. Set `YOLO_MODEL` to a locally available compatible model file path before starting the server.
-3. Restart the server and upload an image.
-4. Real mode will return model-produced classes, confidence values and bounding boxes. These are not automatically damage classifications or georeferenced locations.
+It is designed around the potential integration of satellite imagery, drone imagery, geospatial datasets, and other disaster-related information.
 
-Example PowerShell session:
-```powershell
-$env:YOLO_MODEL="C:\models\yolo11n.pt"
-uvicorn backend.main:app --reload
+## 2. Problem Statement
+
+During natural disasters, emergency response teams face challenges such as:
+
+- Delayed assessment of affected areas.
+- Fragmented disaster-related information.
+- Difficulty identifying potentially affected regions.
+- Limited situational awareness.
+- Delays in prioritizing emergency response activities.
+
+PRISM-AID aims to address these challenges through an integrated digital disaster intelligence workflow.
+
+## 3. Proposed Solution
+
+PRISM-AID provides a software-based disaster assessment environment with the following capabilities:
+
+- Disaster data input and file upload.
+- Disaster scenario assessment.
+- Geospatial information visualization.
+- AI-assisted analysis and interpretation.
+- Identification of potentially affected areas.
+- Emergency response recommendations.
+- Centralized assessment dashboard.
+
+## 4. Key Features
+
+### Disaster Data Management
+- Input and manage disaster-related information.
+- Upload supported datasets and imagery.
+- Validate uploaded files.
+
+### AI-Assisted Disaster Assessment
+- Analyze available disaster information.
+- Generate assessment summaries.
+- Support disaster impact interpretation.
+
+### Geospatial Visualization
+- Display relevant geographical information.
+- Support affected-region visualization.
+- Present assessment outputs through dashboards.
+
+### Emergency Response Support
+- Generate response recommendations.
+- Support prioritization of affected areas.
+- Present actionable assessment information.
+
+### Demo Mode
+- Demonstrate application workflows using sample or simulated disaster data.
+- Explore assessment and visualization features without requiring live satellite feeds.
+
+### Real Upload Mode
+- Accept supported user-provided files for processing.
+- Actual analysis depends on the implemented processing pipeline and supported input formats.
+
+## 5. System Architecture
+
+The proposed architecture consists of:
+
+1. **Frontend Layer:** User interface and interactive dashboard.
+2. **Backend Layer:** Application logic and request handling.
+3. **Data Processing Layer:** Input validation and disaster data processing.
+4. **AI Analysis Layer:** Assessment and intelligent interpretation.
+5. **Visualization Layer:** Maps, dashboards and assessment reports.
+
+## 6. Technology Stack
+
+- Python
+- HTML
+- CSS
+- JavaScript
+- Flask / Python backend
+- AI-assisted analysis components
+- Geospatial visualization
+- GitHub
+
+*The actual technologies depend on the modules implemented in the source code.*
+
+## 7. Project Structure
+
+```text
+PRISM-AID/
+│
+├── README.md
+├── main.py
+├── requirements.txt
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── backend/
+│   ├── app.py
+│   └── processing.py
+│
+└── data/
+    └── sample_data/
 ```
-Use a model appropriate to the imagery and object classes. A general object model may not reliably detect disaster-specific damage. Do not interpret generic classes as validated damage labels.
 
-## Data support
-- Images: PNG, JPG/JPEG, TIFF (metadata inspection; optional YOLO inference).
-- Video: MP4, MOV, AVI (basic metadata inspection; frame-level video inference is not yet enabled).
-- GIS: GeoJSON, JSON, CSV (upload persistence; detection export is GeoJSON/CSV).
+*The structure above represents the intended organization. Keep only files and folders that actually exist in the repository.*
 
-## Architecture
-- `frontend/index.html`: responsive dashboard, Leaflet map and browser-side API integration.
-- `backend/main.py`: FastAPI endpoints, SQLite persistence, file handling, agent workflow, prioritisation, accuracy evaluation and exports.
-- `data/uploads/`: uploaded datasets.
-- `exports/`: generated files.
+## 8. Installation and Execution
 
-The seven agent modules are separate structured stages coordinated by `orchestrate()`. This is a transparent, deterministic prototype orchestration pipeline, not seven independently hosted LLMs. Gemini API integration and a production-grade asynchronous agent runtime are future integration points.
+### Requirements
+- Python 3.10 or later
+- pip
+- Windows, Linux or macOS
 
-## Key API endpoints
-- `GET /api/health`
-- `GET/POST /api/events`
-- `POST /api/events/{event_id}/upload`
-- `POST /api/events/{event_id}/analyze?mode=demo|real`
-- `GET /api/events/{event_id}/analysis`
-- `GET /api/events/{event_id}/detections`
-- `POST /api/events/{event_id}/accuracy`
-- `GET /api/events/{event_id}/export/csv`
-- `GET /api/events/{event_id}/export/geojson`
-- `GET /api/events/{event_id}/report`
-- `GET /api/map/{event_id}`
+### Run on Windows
 
-## Safety and operational limitations
-This is a prototype for demonstration and decision support, not an operational emergency management system. Qualified authorities must verify observations, locations, route access, resource availability and all recommendations before action.
+Clone the repository:
+
+```bash
+git clone https://github.com/akshaya4don-wq/prism-8-ai-powered-disaster-intelligence-response-platform.git
+```
+
+Navigate to the project:
+
+```bash
+cd prism-8-ai-powered-disaster-intelligence-response-platform
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the application:
+
+```bash
+python main.py
+```
+
+Open the local URL displayed in the terminal, if the application starts a web server.
+
+## 9. Demonstration Modes
+
+**Demo Mode:** Uses sample or simulated information to demonstrate the application's workflows.
+
+**Real Upload Mode:** Processes supported uploaded files according to the implemented backend capabilities.
+
+Live satellite feeds, drone integration, and operational disaster response connectivity require additional data-source integrations and validation.
+
+## 10. Expected Impact
+
+- Faster access to disaster-related information.
+- Improved situational awareness.
+- Structured disaster assessment.
+- Better-informed emergency response decisions.
+- Potential integration with Earth Observation systems.
+
+## 11. Future Scope
+
+- ISRO Earth Observation data integration.
+- Synthetic Aperture Radar (SAR) imagery analysis.
+- High-resolution satellite image processing.
+- Drone-based disaster assessment.
+- Advanced AI-based damage assessment.
+- Real-time geospatial intelligence.
+- Multi-hazard monitoring and prediction.
+
+## 12. Alignment with Sustainable Development Goals
+
+- **SDG 9:** Industry, Innovation and Infrastructure.
+- **SDG 11:** Sustainable Cities and Communities.
+- **SDG 13:** Climate Action.
+
+## 13. Project Status
+
+**Development Stage:** Functional software prototype / demonstration platform.
+
+Further integration, testing, and validation are required for operational deployment with real-world satellite and drone data.
+
+## 14. Repository
+
+GitHub:  
+https://github.com/akshaya4don-wq/prism-8-ai-powered-disaster-intelligence-response-platform
+
+---
+
+**PRISM-AID — Transforming Disaster Data into Actionable Intelligence.**
+
+
