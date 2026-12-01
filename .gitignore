@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+backend/prism_aid.db
+data/uploads/*
+!data/uploads/.gitkeep
+exports/*
+!exports/.gitkeep
